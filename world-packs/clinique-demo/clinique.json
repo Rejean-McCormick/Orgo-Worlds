@@ -1,0 +1,41 @@
+{
+  "organization": "clinique-demo",
+  "title": "Clinique des Érables",
+  "synthetic": true,
+  "employees": {
+    "accueil": {"name": "Camille · Accueil", "skills": ["accueil"]},
+    "infirmier": {"name": "Alex · Soins infirmiers", "skills": ["sur-place"]},
+    "accompagnement": {"name": "Sam · Accompagnement", "skills": ["accompagnement"]},
+    "medecin": {"name": "Dre Lou · Médecine générale", "skills": ["revue", "consultation"]},
+    "medecin-restreint": {"name": "Dr Noé · Consultation", "skills": ["consultation"], "companion_for_women": true},
+    "lab-hopital": {"name": "Lab Hopital", "skills": ["hôpital"]}
+  },
+  "inventory": {
+    "clinique": {"label": "Examen sur place", "available": true, "minutes": 0},
+    "clinique-indisponible": {"label": "Examen sur place", "available": false, "minutes": null},
+    "hôpital": {"label": "Test à l’hôpital", "available": true, "minutes": 45}
+  },
+  "scenarios": {
+    "CL-S01": {"title": "Examen immédiat sur place", "inventory": "clinique",
+      "steps": [
+        ["accueil", "accueil", "Préparer l’épisode fictif"],
+        ["examen", "sur-place", "Effectuer l’examen sur place"],
+        ["revue", "revue", "Relire le résultat fictif de l’examen sur place"]
+      ]},
+    "CL-S02": {"title": "Test à l’hôpital", "inventory": "clinique-indisponible", "fallback": "hôpital",
+      "steps": [
+        ["accueil", "accueil", "Préparer l’épisode fictif"],
+        ["autorisation", "revue", "Valider la demande fictive de test à l’hôpital"],
+        ["examen", "hôpital", "Effectuer le test à l’hôpital"],
+        ["résultat", "hôpital", "Transmettre le résultat fictif"],
+        ["revue", "revue", "Relire le résultat transmis par Lab Hopital"]
+      ]},
+    "CL-S03": {"title": "Consultation accompagnée", "encounter_with_woman": true,
+      "steps": [
+        ["accueil", "accueil", "Préparer la consultation fictive"],
+        ["présence", "accompagnement", "Confirmer la présence d’une personne accompagnatrice"],
+        ["consultation", "consultation", "Effectuer la consultation fictive"],
+        ["revue", "revue", "Consigner la conclusion de l’équipe"]
+      ]}
+  }
+}

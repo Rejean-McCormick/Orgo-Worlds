@@ -1,0 +1,28 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "clinique-cl-s02-preview-v1",
+    "title": "Test à l’hôpital",
+    "description": "Aperçu du cas fictif. Le lanceur clinique anime les relais.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.clinique-demo.cl-s02"
+  },
+  "operations": [
+    {
+      "op": "create_case",
+      "ref": "case.cl-s02",
+      "input": {
+        "title": "Aperçu · Test à l’hôpital",
+        "label": "2.11",
+        "severity": "MODERATE",
+        "visibility": "INTERNAL",
+        "metadata": {
+          "synthetic": true,
+          "preview_only": true,
+          "scenario_ref": "CL-S02"
+        }
+      }
+    }
+  ]
+}

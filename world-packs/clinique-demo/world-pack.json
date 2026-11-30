@@ -1,0 +1,49 @@
+{
+  "format": "orgo.world.pack.v1",
+  "world": {
+    "key": "clinique-demo",
+    "title": "Clinique des Érables",
+    "description": "Collaboration clinique fictive à six comptes.",
+    "synthetic": true,
+    "release": "1.0.0"
+  },
+  "target": {
+    "product": "Orgo",
+    "injector_schema": "orgo.scenario.v1",
+    "default_api_url": "http://127.0.0.1:21211/api/v3",
+    "organization_key": "clinique-demo",
+    "write_boundary": "Orgo Work API ou Orgo/tools/scenario-injector"
+  },
+  "identifiers": {
+    "demo_id": "clinique-demo",
+    "source_ref": "urn:orgo:world:clinique-demo",
+    "correlation_prefix": "corr.clinique-demo",
+    "organization_slug": "clinique-demo"
+  },
+  "checkpoint_order": [
+    "CL-S01",
+    "CL-S02",
+    "CL-S03"
+  ],
+  "checkpoints": {
+    "CL-S01": {
+      "scenario": "scenarios/CL-S01.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_preview_only"
+    },
+    "CL-S02": {
+      "scenario": "scenarios/CL-S02.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_preview_only"
+    },
+    "CL-S03": {
+      "scenario": "scenarios/CL-S03.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_preview_only"
+    }
+  },
+  "invariants": [
+    "Synthetic records only",
+    "Orgo owns work and accounts"
+  ]
+}
