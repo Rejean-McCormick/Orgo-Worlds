@@ -1,0 +1,78 @@
+{
+  "format": "orgo.world.pack.v1",
+  "world": {
+    "key": "ksm-ekole",
+    "title": "École primaire — une enfance sans exclusion",
+    "description": "Émile, à mobilité réduite, retrouve sa classe dans un espace Roblox supervisé. Les activités issues des Kristals du programme primaire se réalisent en classe ou à distance. Les élèves collaborent selon leurs intérêts et leurs aptitudes, sans être enfermés dans un profil. Ils peuvent revoir une explication et la mettre sur pause. Les enseignants accompagnent les enfants et valident leurs acquis; Orgo distribue les missions et enregistre les réussites.",
+    "synthetic": true,
+    "release": "0.5.0"
+  },
+  "target": {
+    "product": "Orgo",
+    "injector_schema": "orgo.scenario.v1",
+    "default_api_url": "http://127.0.0.1:4000/api/v3",
+    "organization_key": null,
+    "write_boundary": "Orgo/tools/scenario-injector only"
+  },
+  "checkpoint_order": [
+    "T0",
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ],
+  "checkpoints": {
+    "T0": {
+      "scenario": "scenarios/T0.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    },
+    "T1": {
+      "scenario": "scenarios/T1.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    },
+    "T2": {
+      "scenario": "scenarios/T2.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    },
+    "T3": {
+      "scenario": "scenarios/T3.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    },
+    "T4": {
+      "scenario": "scenarios/T4.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    }
+  },
+  "kristal_source": {
+    "state_ref": "urn:kristal:state:ksm-ekole",
+    "state_commitment": {
+      "profile": "kristal.state-commitment/jcs-sha256-v1",
+      "digest": "sha256:9a205da941edebb5854dd45d1c56b5c48f394f724076e0bd830f00ef2c2f3b2d"
+    },
+    "artifact_id": "urn:kristal:state:ksm-ekole:scenario",
+    "artifact_commitment": {
+      "profile": "kristal.logical/jcs-sha256-v1",
+      "digest": "sha256:edcc2a67834a42676f2f441650680e3e65e1bbd5dfddb1e74c37abc2f4e762b4"
+    },
+    "logical_contract": {
+      "id": "koali.scenario-mosaic.world",
+      "version": "1.0-candidate"
+    },
+    "collection_commitment": {
+      "profile": "kristal.state-commitment/jcs-sha256-v1",
+      "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+    },
+    "source_revision": "0.5.0"
+  },
+  "invariants": [
+    "Synthetic review tasks only; no assignment to real people or minors",
+    "Each checkpoint is an independent case; sequencing is manual and not enforced by the injector",
+    "No authority, credential, clinical action or external notification implied by completion",
+    "Dedicated sandbox organization required before runtime injection"
+  ]
+}

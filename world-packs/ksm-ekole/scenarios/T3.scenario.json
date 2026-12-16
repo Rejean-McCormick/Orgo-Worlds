@@ -1,0 +1,327 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ksm-ekole-t3-050",
+    "title": "[DEMO] T3 — Reprendre sans perdre le fil",
+    "description": "Je voudrais voir ce que les autres ont fait et reprendre mon travail. / Un résumé et une alternative hors plateforme doivent être disponibles.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ksm-ekole-t3.050"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.main",
+      "code": "ksm_ekole_t3_050",
+      "content": {
+        "rules": [
+          {
+            "id": "ksm_ekole_t3_050",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ksm_ekole_t3"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "title": "$signal.title",
+                  "description": "$signal.description",
+                  "label": "$signal.label",
+                  "severity": "$signal.severity",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-ekole",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T3",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-ekole-t3",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-ekole",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:9a205da941edebb5854dd45d1c56b5c48f394f724076e0bd830f00ef2c2f3b2d"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-ekole:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:edcc2a67834a42676f2f441650680e3e65e1bbd5dfddb1e74c37abc2f4e762b4"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "scolqc",
+                        "title": "ScolQc — Éducation Québec",
+                        "state_ref": "urn:kristal:state:education-quebec",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:76020a229f3db812d3b10c3f51ebc56818281966bd0dd93c562003e0541a71b9"
+                        },
+                        "surface_digest": "sha256:f4938b5b4be9b014cf1eb5b8f625b115baf907b5312d66f9d1afdbd7ec0b64f3",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "education",
+                        "title": "Education",
+                        "state_ref": "urn:kristal:state:kristal-education",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:5fcde752fe96e4564e2ac316bd02a1655e5e87ce12f51a15d0c1cb355bbea3f3"
+                        },
+                        "surface_digest": "sha256:2415eae2fb6b4b94e8adf5d119ee68efa752a4de431da19977ea4b2e2f87f919",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": []
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-ekole/T3] Préparer un résumé des réalisations",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-ekole",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T3",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-ekole-t3",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-ekole",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:9a205da941edebb5854dd45d1c56b5c48f394f724076e0bd830f00ef2c2f3b2d"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-ekole:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:edcc2a67834a42676f2f441650680e3e65e1bbd5dfddb1e74c37abc2f4e762b4"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "scolqc",
+                        "title": "ScolQc — Éducation Québec",
+                        "state_ref": "urn:kristal:state:education-quebec",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:76020a229f3db812d3b10c3f51ebc56818281966bd0dd93c562003e0541a71b9"
+                        },
+                        "surface_digest": "sha256:f4938b5b4be9b014cf1eb5b8f625b115baf907b5312d66f9d1afdbd7ec0b64f3",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "education",
+                        "title": "Education",
+                        "state_ref": "urn:kristal:state:kristal-education",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:5fcde752fe96e4564e2ac316bd02a1655e5e87ce12f51a15d0c1cb355bbea3f3"
+                        },
+                        "surface_digest": "sha256:2415eae2fb6b4b94e8adf5d119ee68efa752a4de431da19977ea4b2e2f87f919",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [],
+                    "step_ref": "ksm-ekole-t3-task-01"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-ekole/T3] Reprendre les activités choisies avec l’enseignante",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-ekole",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T3",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-ekole-t3",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-ekole",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:9a205da941edebb5854dd45d1c56b5c48f394f724076e0bd830f00ef2c2f3b2d"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-ekole:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:edcc2a67834a42676f2f441650680e3e65e1bbd5dfddb1e74c37abc2f4e762b4"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "scolqc",
+                        "title": "ScolQc — Éducation Québec",
+                        "state_ref": "urn:kristal:state:education-quebec",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:76020a229f3db812d3b10c3f51ebc56818281966bd0dd93c562003e0541a71b9"
+                        },
+                        "surface_digest": "sha256:f4938b5b4be9b014cf1eb5b8f625b115baf907b5312d66f9d1afdbd7ec0b64f3",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "education",
+                        "title": "Education",
+                        "state_ref": "urn:kristal:state:kristal-education",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:5fcde752fe96e4564e2ac316bd02a1655e5e87ce12f51a15d0c1cb355bbea3f3"
+                        },
+                        "surface_digest": "sha256:2415eae2fb6b4b94e8adf5d119ee68efa752a4de431da19977ea4b2e2f87f919",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [],
+                    "step_ref": "ksm-ekole-t3-task-02"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "create_signal",
+      "ref": "signal.main",
+      "workflow_ref": "workflow.main",
+      "input": {
+        "source": "api",
+        "external_reference": "ksm-ekole-t3:0.5.0",
+        "type": "ksm_ekole_t3",
+        "category": "request",
+        "severity": "MODERATE",
+        "label": "2.11",
+        "title": "[ksm-ekole/T3] Reprendre sans perdre le fil",
+        "description": "Je voudrais voir ce que les autres ont fait et reprendre mon travail. / Un résumé et une alternative hors plateforme doivent être disponibles.",
+        "payload": {
+          "synthetic": true,
+          "epistemic_status": "synthetic_demo_fixture",
+          "world_key": "ksm-ekole",
+          "universe_key": "koali-scenario-mosaic",
+          "checkpoint": "T3",
+          "release": "0.5.0",
+          "review_only": true,
+          "scenario_topic_ref": "ksm-ekole-t3",
+          "kristal_source": {
+            "state_ref": "urn:kristal:state:ksm-ekole",
+            "state_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:9a205da941edebb5854dd45d1c56b5c48f394f724076e0bd830f00ef2c2f3b2d"
+            },
+            "artifact_id": "urn:kristal:state:ksm-ekole:scenario",
+            "artifact_commitment": {
+              "profile": "kristal.logical/jcs-sha256-v1",
+              "digest": "sha256:edcc2a67834a42676f2f441650680e3e65e1bbd5dfddb1e74c37abc2f4e762b4"
+            },
+            "logical_contract": {
+              "id": "koali.scenario-mosaic.world",
+              "version": "1.0-candidate"
+            },
+            "collection_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+            },
+            "source_revision": "0.5.0"
+          },
+          "knowledge_references": [
+            {
+              "slug": "scolqc",
+              "title": "ScolQc — Éducation Québec",
+              "state_ref": "urn:kristal:state:education-quebec",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:76020a229f3db812d3b10c3f51ebc56818281966bd0dd93c562003e0541a71b9"
+              },
+              "surface_digest": "sha256:f4938b5b4be9b014cf1eb5b8f625b115baf907b5312d66f9d1afdbd7ec0b64f3",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            },
+            {
+              "slug": "education",
+              "title": "Education",
+              "state_ref": "urn:kristal:state:kristal-education",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:5fcde752fe96e4564e2ac316bd02a1655e5e87ce12f51a15d0c1cb355bbea3f3"
+              },
+              "surface_digest": "sha256:2415eae2fb6b4b94e8adf5d119ee68efa752a4de431da19977ea4b2e2f87f919",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            }
+          ],
+          "knowledge_gaps": []
+        }
+      }
+    },
+    {
+      "op": "wait_signal",
+      "signal_ref": "signal.main",
+      "timeout_seconds": 30
+    }
+  ]
+}

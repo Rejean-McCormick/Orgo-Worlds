@@ -1,0 +1,283 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ksm-police-ops-t0-050",
+    "title": "[DEMO] T0 — Un contrôle routier ordinaire",
+    "description": "Je veux expliquer le motif de l’intervention clairement. / Je comprends mal le français; j’aimerais une explication dans ma langue.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ksm-police-ops-t0.050"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.main",
+      "code": "ksm_police_ops_t0_050",
+      "content": {
+        "rules": [
+          {
+            "id": "ksm_police_ops_t0_050",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ksm_police_ops_t0"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "title": "$signal.title",
+                  "description": "$signal.description",
+                  "label": "$signal.label",
+                  "severity": "$signal.severity",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-police-ops",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T0",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-police-ops-t0",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-police-ops",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:1001bea23510085a3ee67d84a6bedb56b5372bf96316c4b9b027dcb2090e7b77"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-police-ops:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:bb2c70c607011ce40ee9789bcad0066c65691c302fd02ef6f2a4ea36f8048a4d"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "policeops",
+                        "title": "PoliceOps",
+                        "state_ref": "urn:kristal:state:policeops",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1"
+                        },
+                        "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact current legal rules and jurisdiction not established by this association."
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-police-ops/T0] Identifier les besoins de communication",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-police-ops",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T0",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-police-ops-t0",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-police-ops",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:1001bea23510085a3ee67d84a6bedb56b5372bf96316c4b9b027dcb2090e7b77"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-police-ops:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:bb2c70c607011ce40ee9789bcad0066c65691c302fd02ef6f2a4ea36f8048a4d"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "policeops",
+                        "title": "PoliceOps",
+                        "state_ref": "urn:kristal:state:policeops",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1"
+                        },
+                        "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact current legal rules and jurisdiction not established by this association."
+                    ],
+                    "step_ref": "ksm-police-ops-t0-task-01"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-police-ops/T0] Consulter le corpus local sans inférence obligatoire",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-police-ops",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T0",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-police-ops-t0",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-police-ops",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:1001bea23510085a3ee67d84a6bedb56b5372bf96316c4b9b027dcb2090e7b77"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-police-ops:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:bb2c70c607011ce40ee9789bcad0066c65691c302fd02ef6f2a4ea36f8048a4d"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "policeops",
+                        "title": "PoliceOps",
+                        "state_ref": "urn:kristal:state:policeops",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1"
+                        },
+                        "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact current legal rules and jurisdiction not established by this association."
+                    ],
+                    "step_ref": "ksm-police-ops-t0-task-02"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "create_signal",
+      "ref": "signal.main",
+      "workflow_ref": "workflow.main",
+      "input": {
+        "source": "api",
+        "external_reference": "ksm-police-ops-t0:0.5.0",
+        "type": "ksm_police_ops_t0",
+        "category": "request",
+        "severity": "MODERATE",
+        "label": "2.11",
+        "title": "[ksm-police-ops/T0] Un contrôle routier ordinaire",
+        "description": "Je veux expliquer le motif de l’intervention clairement. / Je comprends mal le français; j’aimerais une explication dans ma langue.",
+        "payload": {
+          "synthetic": true,
+          "epistemic_status": "synthetic_demo_fixture",
+          "world_key": "ksm-police-ops",
+          "universe_key": "koali-scenario-mosaic",
+          "checkpoint": "T0",
+          "release": "0.5.0",
+          "review_only": true,
+          "scenario_topic_ref": "ksm-police-ops-t0",
+          "kristal_source": {
+            "state_ref": "urn:kristal:state:ksm-police-ops",
+            "state_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:1001bea23510085a3ee67d84a6bedb56b5372bf96316c4b9b027dcb2090e7b77"
+            },
+            "artifact_id": "urn:kristal:state:ksm-police-ops:scenario",
+            "artifact_commitment": {
+              "profile": "kristal.logical/jcs-sha256-v1",
+              "digest": "sha256:bb2c70c607011ce40ee9789bcad0066c65691c302fd02ef6f2a4ea36f8048a4d"
+            },
+            "logical_contract": {
+              "id": "koali.scenario-mosaic.world",
+              "version": "1.0-candidate"
+            },
+            "collection_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+            },
+            "source_revision": "0.5.0"
+          },
+          "knowledge_references": [
+            {
+              "slug": "policeops",
+              "title": "PoliceOps",
+              "state_ref": "urn:kristal:state:policeops",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1"
+              },
+              "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            }
+          ],
+          "knowledge_gaps": [
+            "Exact current legal rules and jurisdiction not established by this association."
+          ]
+        }
+      }
+    },
+    {
+      "op": "wait_signal",
+      "signal_ref": "signal.main",
+      "timeout_seconds": 30
+    }
+  ]
+}

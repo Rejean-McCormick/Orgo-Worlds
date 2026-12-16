@@ -1,0 +1,335 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ksm-jeremie-t2-050",
+    "title": "[DEMO] T2 — Le document remis à Jérémie",
+    "description": "Je veux pouvoir lire les textes sur lesquels vous vous appuyez. / Je prépare les extraits vérifiés, pas un permis ni un constat.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ksm-jeremie-t2.050"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.main",
+      "code": "ksm_jeremie_t2_050",
+      "content": {
+        "rules": [
+          {
+            "id": "ksm_jeremie_t2_050",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ksm_jeremie_t2"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "title": "$signal.title",
+                  "description": "$signal.description",
+                  "label": "$signal.label",
+                  "severity": "$signal.severity",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-jeremie",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T2",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-jeremie-t2",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-jeremie",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:b0074cb5710b2b7c2adebd862897bcd83e7fc1a1199f84eb3ba7db3233f24fee"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-jeremie:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:e5b3c57c6d743d0d974e1394bfd7f3bffd4fcdbe53de716f2c23b79892fb8413"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "policeops",
+                        "title": "PoliceOps",
+                        "state_ref": "urn:kristal:state:policeops",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1"
+                        },
+                        "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "theatre",
+                        "title": "Theatre",
+                        "state_ref": "urn:kristal:state:theatre",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:5ba691ee29458cc79a2b95c8f3de9dfda1e4ca252c8de4fb1270dcdba78072f6"
+                        },
+                        "surface_digest": "sha256:aca204001e3203ecf93284a4e1616dcf4235ecff1d1cd2b62c5467153a5bbc11",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact current legal rules and jurisdiction not established by this association."
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-jeremie/T2] Vérifier les textes officiels et versions",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-jeremie",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T2",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-jeremie-t2",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-jeremie",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:b0074cb5710b2b7c2adebd862897bcd83e7fc1a1199f84eb3ba7db3233f24fee"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-jeremie:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:e5b3c57c6d743d0d974e1394bfd7f3bffd4fcdbe53de716f2c23b79892fb8413"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "policeops",
+                        "title": "PoliceOps",
+                        "state_ref": "urn:kristal:state:policeops",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1"
+                        },
+                        "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "theatre",
+                        "title": "Theatre",
+                        "state_ref": "urn:kristal:state:theatre",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:5ba691ee29458cc79a2b95c8f3de9dfda1e4ca252c8de4fb1270dcdba78072f6"
+                        },
+                        "surface_digest": "sha256:aca204001e3203ecf93284a4e1616dcf4235ecff1d1cd2b62c5467153a5bbc11",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact current legal rules and jurisdiction not established by this association."
+                    ],
+                    "step_ref": "ksm-jeremie-t2-task-01"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-jeremie/T2] Préparer la projection imprimable à remettre au citoyen",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-jeremie",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T2",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-jeremie-t2",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-jeremie",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:b0074cb5710b2b7c2adebd862897bcd83e7fc1a1199f84eb3ba7db3233f24fee"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-jeremie:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:e5b3c57c6d743d0d974e1394bfd7f3bffd4fcdbe53de716f2c23b79892fb8413"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "policeops",
+                        "title": "PoliceOps",
+                        "state_ref": "urn:kristal:state:policeops",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1"
+                        },
+                        "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "theatre",
+                        "title": "Theatre",
+                        "state_ref": "urn:kristal:state:theatre",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:5ba691ee29458cc79a2b95c8f3de9dfda1e4ca252c8de4fb1270dcdba78072f6"
+                        },
+                        "surface_digest": "sha256:aca204001e3203ecf93284a4e1616dcf4235ecff1d1cd2b62c5467153a5bbc11",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact current legal rules and jurisdiction not established by this association."
+                    ],
+                    "step_ref": "ksm-jeremie-t2-task-02"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "create_signal",
+      "ref": "signal.main",
+      "workflow_ref": "workflow.main",
+      "input": {
+        "source": "api",
+        "external_reference": "ksm-jeremie-t2:0.5.0",
+        "type": "ksm_jeremie_t2",
+        "category": "request",
+        "severity": "MODERATE",
+        "label": "2.11",
+        "title": "[ksm-jeremie/T2] Le document remis à Jérémie",
+        "description": "Je veux pouvoir lire les textes sur lesquels vous vous appuyez. / Je prépare les extraits vérifiés, pas un permis ni un constat.",
+        "payload": {
+          "synthetic": true,
+          "epistemic_status": "synthetic_demo_fixture",
+          "world_key": "ksm-jeremie",
+          "universe_key": "koali-scenario-mosaic",
+          "checkpoint": "T2",
+          "release": "0.5.0",
+          "review_only": true,
+          "scenario_topic_ref": "ksm-jeremie-t2",
+          "kristal_source": {
+            "state_ref": "urn:kristal:state:ksm-jeremie",
+            "state_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:b0074cb5710b2b7c2adebd862897bcd83e7fc1a1199f84eb3ba7db3233f24fee"
+            },
+            "artifact_id": "urn:kristal:state:ksm-jeremie:scenario",
+            "artifact_commitment": {
+              "profile": "kristal.logical/jcs-sha256-v1",
+              "digest": "sha256:e5b3c57c6d743d0d974e1394bfd7f3bffd4fcdbe53de716f2c23b79892fb8413"
+            },
+            "logical_contract": {
+              "id": "koali.scenario-mosaic.world",
+              "version": "1.0-candidate"
+            },
+            "collection_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+            },
+            "source_revision": "0.5.0"
+          },
+          "knowledge_references": [
+            {
+              "slug": "policeops",
+              "title": "PoliceOps",
+              "state_ref": "urn:kristal:state:policeops",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:46b7848a7c82b0a98f735fe993dcfab545d50f47ce44f1c8bc5ab2875f9f3ca1"
+              },
+              "surface_digest": "sha256:8db7b84ed167f0acd246612d78bcdd53fded7e914e7318dd869c88087f186c0b",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            },
+            {
+              "slug": "theatre",
+              "title": "Theatre",
+              "state_ref": "urn:kristal:state:theatre",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:5ba691ee29458cc79a2b95c8f3de9dfda1e4ca252c8de4fb1270dcdba78072f6"
+              },
+              "surface_digest": "sha256:aca204001e3203ecf93284a4e1616dcf4235ecff1d1cd2b62c5467153a5bbc11",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            }
+          ],
+          "knowledge_gaps": [
+            "Exact current legal rules and jurisdiction not established by this association."
+          ]
+        }
+      }
+    },
+    {
+      "op": "wait_signal",
+      "signal_ref": "signal.main",
+      "timeout_seconds": 30
+    }
+  ]
+}

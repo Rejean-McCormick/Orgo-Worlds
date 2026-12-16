@@ -1,0 +1,275 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ksm-recipes-t3-050",
+    "title": "[DEMO] T3 — Observer le résultat",
+    "description": "Je note ce qui a changé dans la texture et le goût. / La prochaine fois nous pourrons comparer.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ksm-recipes-t3.050"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.main",
+      "code": "ksm_recipes_t3_050",
+      "content": {
+        "rules": [
+          {
+            "id": "ksm_recipes_t3_050",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ksm_recipes_t3"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "title": "$signal.title",
+                  "description": "$signal.description",
+                  "label": "$signal.label",
+                  "severity": "$signal.severity",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-recipes",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T3",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-recipes-t3",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-recipes",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:18ba9b08459bca8326cf7d70155658b6c283888e2776b454123f40eeb1362018"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-recipes:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:8d696138ad85a20d1f9f8dfc8257044ba48feceef61d471e3ec2e3e93c01daeb"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "recipes",
+                        "title": "Recipes",
+                        "state_ref": "urn:kristal:state:recipes",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:5318163afb08353c04e72112999d91e8b48d97e5f527235e932a603b85fd33c4"
+                        },
+                        "surface_digest": "sha256:102bec562a1a918d2b4a8f1bcde591851c2152c6d080cb43485d5da10ce0a817",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": []
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-recipes/T3] Consigner les observations",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-recipes",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T3",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-recipes-t3",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-recipes",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:18ba9b08459bca8326cf7d70155658b6c283888e2776b454123f40eeb1362018"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-recipes:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:8d696138ad85a20d1f9f8dfc8257044ba48feceef61d471e3ec2e3e93c01daeb"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "recipes",
+                        "title": "Recipes",
+                        "state_ref": "urn:kristal:state:recipes",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:5318163afb08353c04e72112999d91e8b48d97e5f527235e932a603b85fd33c4"
+                        },
+                        "surface_digest": "sha256:102bec562a1a918d2b4a8f1bcde591851c2152c6d080cb43485d5da10ce0a817",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [],
+                    "step_ref": "ksm-recipes-t3-task-01"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-recipes/T3] Préparer un retour d’expérience attribué",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-recipes",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T3",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-recipes-t3",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-recipes",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:18ba9b08459bca8326cf7d70155658b6c283888e2776b454123f40eeb1362018"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-recipes:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:8d696138ad85a20d1f9f8dfc8257044ba48feceef61d471e3ec2e3e93c01daeb"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "recipes",
+                        "title": "Recipes",
+                        "state_ref": "urn:kristal:state:recipes",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:5318163afb08353c04e72112999d91e8b48d97e5f527235e932a603b85fd33c4"
+                        },
+                        "surface_digest": "sha256:102bec562a1a918d2b4a8f1bcde591851c2152c6d080cb43485d5da10ce0a817",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [],
+                    "step_ref": "ksm-recipes-t3-task-02"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "create_signal",
+      "ref": "signal.main",
+      "workflow_ref": "workflow.main",
+      "input": {
+        "source": "api",
+        "external_reference": "ksm-recipes-t3:0.5.0",
+        "type": "ksm_recipes_t3",
+        "category": "request",
+        "severity": "MODERATE",
+        "label": "2.11",
+        "title": "[ksm-recipes/T3] Observer le résultat",
+        "description": "Je note ce qui a changé dans la texture et le goût. / La prochaine fois nous pourrons comparer.",
+        "payload": {
+          "synthetic": true,
+          "epistemic_status": "synthetic_demo_fixture",
+          "world_key": "ksm-recipes",
+          "universe_key": "koali-scenario-mosaic",
+          "checkpoint": "T3",
+          "release": "0.5.0",
+          "review_only": true,
+          "scenario_topic_ref": "ksm-recipes-t3",
+          "kristal_source": {
+            "state_ref": "urn:kristal:state:ksm-recipes",
+            "state_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:18ba9b08459bca8326cf7d70155658b6c283888e2776b454123f40eeb1362018"
+            },
+            "artifact_id": "urn:kristal:state:ksm-recipes:scenario",
+            "artifact_commitment": {
+              "profile": "kristal.logical/jcs-sha256-v1",
+              "digest": "sha256:8d696138ad85a20d1f9f8dfc8257044ba48feceef61d471e3ec2e3e93c01daeb"
+            },
+            "logical_contract": {
+              "id": "koali.scenario-mosaic.world",
+              "version": "1.0-candidate"
+            },
+            "collection_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+            },
+            "source_revision": "0.5.0"
+          },
+          "knowledge_references": [
+            {
+              "slug": "recipes",
+              "title": "Recipes",
+              "state_ref": "urn:kristal:state:recipes",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:5318163afb08353c04e72112999d91e8b48d97e5f527235e932a603b85fd33c4"
+              },
+              "surface_digest": "sha256:102bec562a1a918d2b4a8f1bcde591851c2152c6d080cb43485d5da10ce0a817",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            }
+          ],
+          "knowledge_gaps": []
+        }
+      }
+    },
+    {
+      "op": "wait_signal",
+      "signal_ref": "signal.main",
+      "timeout_seconds": 30
+    }
+  ]
+}

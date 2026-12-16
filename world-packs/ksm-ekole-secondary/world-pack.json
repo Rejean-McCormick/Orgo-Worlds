@@ -1,0 +1,84 @@
+{
+  "format": "orgo.world.pack.v1",
+  "world": {
+    "key": "ksm-ekole-secondary",
+    "title": "École secondaire — des talents complémentaires",
+    "description": "Une équipe conçoit une serre automatisée en réunissant des élèves intéressés par les arts, les sciences, les métiers et l’organisation. Les jeunes multiplient les stages supervisés dans des centres de formation professionnelle et des milieux de travail. Laurence s’absente pour un décès familial : Orgo redistribue les tâches urgentes, conserve son contexte et prépare une reprise progressive sans divulguer sa vie privée. Les compétences et les connaissances circulent entre école et métiers.",
+    "synthetic": true,
+    "release": "0.5.0"
+  },
+  "target": {
+    "product": "Orgo",
+    "injector_schema": "orgo.scenario.v1",
+    "default_api_url": "http://127.0.0.1:4000/api/v3",
+    "organization_key": null,
+    "write_boundary": "Orgo/tools/scenario-injector only"
+  },
+  "checkpoint_order": [
+    "T0",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+  ],
+  "checkpoints": {
+    "T0": {
+      "scenario": "scenarios/T0.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    },
+    "T1": {
+      "scenario": "scenarios/T1.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    },
+    "T2": {
+      "scenario": "scenarios/T2.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    },
+    "T3": {
+      "scenario": "scenarios/T3.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    },
+    "T4": {
+      "scenario": "scenarios/T4.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    },
+    "T5": {
+      "scenario": "scenarios/T5.scenario.json",
+      "mutates_orgo": true,
+      "status": "synthetic_review_only"
+    }
+  },
+  "kristal_source": {
+    "state_ref": "urn:kristal:state:ksm-ekole-secondary",
+    "state_commitment": {
+      "profile": "kristal.state-commitment/jcs-sha256-v1",
+      "digest": "sha256:f2bfa85f712a6f1c75ec8472c1e4893d20b56d6765500a122c3bfa29c21ca6b4"
+    },
+    "artifact_id": "urn:kristal:state:ksm-ekole-secondary:scenario",
+    "artifact_commitment": {
+      "profile": "kristal.logical/jcs-sha256-v1",
+      "digest": "sha256:06090eb9d4d13fab7a424cd06c6abab57ec7a04f038986bebae284815c833667"
+    },
+    "logical_contract": {
+      "id": "koali.scenario-mosaic.world",
+      "version": "1.0-candidate"
+    },
+    "collection_commitment": {
+      "profile": "kristal.state-commitment/jcs-sha256-v1",
+      "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+    },
+    "source_revision": "0.5.0"
+  },
+  "invariants": [
+    "Synthetic review tasks only; no assignment to real people or minors",
+    "Each checkpoint is an independent case; sequencing is manual and not enforced by the injector",
+    "No authority, credential, clinical action or external notification implied by completion",
+    "Dedicated sandbox organization required before runtime injection"
+  ]
+}

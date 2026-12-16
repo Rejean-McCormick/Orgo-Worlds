@@ -1,0 +1,400 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ksm-roadworks-t0-050",
+    "title": "[DEMO] T0 — Préparer la rue des Érables",
+    "description": "Les équipes se relaient; préparons les matériaux avant de fermer la rue. / Je dois pouvoir accéder à mon commerce. Annoncez les plages de fermeture.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ksm-roadworks-t0.050"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.main",
+      "code": "ksm_roadworks_t0_050",
+      "content": {
+        "rules": [
+          {
+            "id": "ksm_roadworks_t0_050",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ksm_roadworks_t0"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "title": "$signal.title",
+                  "description": "$signal.description",
+                  "label": "$signal.label",
+                  "severity": "$signal.severity",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-roadworks",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T0",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-roadworks-t0",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-roadworks",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:30e0a00ca0a9b132590b96f75cf38749ca6865a42805b68a872812da6fd7d114"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-roadworks:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:0341800db1a0771e4ff7ac36a07e12d2150435b3b20e48b056a7ab4f27a7c243"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "civilengineering",
+                        "title": "CivilEngineering",
+                        "state_ref": "urn:kristal:state:civilengineering",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:c7c8ae8ab00abd528514c04908214521cd907319bf08a5b7fd4b04618df64434"
+                        },
+                        "surface_digest": "sha256:2efa0ea426aa629e6f3d02a5f1a68aa00ca5f03edb331b911ab5ce49bf115da3",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "weather",
+                        "title": "Weather",
+                        "state_ref": "urn:kristal:state:kristal-weather",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:7699cd9fdf994b3fc9c6af922060bb9221d0454e6f1d8401f13fa0607e582efb"
+                        },
+                        "surface_digest": "sha256:edb795256d4e555afb5dbed21dd2e10f12f428eb59edbfe247a8bb6206df4da0",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": []
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-roadworks/T0] Confirmer les stocks et les équipements",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-roadworks",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T0",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-roadworks-t0",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-roadworks",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:30e0a00ca0a9b132590b96f75cf38749ca6865a42805b68a872812da6fd7d114"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-roadworks:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:0341800db1a0771e4ff7ac36a07e12d2150435b3b20e48b056a7ab4f27a7c243"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "civilengineering",
+                        "title": "CivilEngineering",
+                        "state_ref": "urn:kristal:state:civilengineering",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:c7c8ae8ab00abd528514c04908214521cd907319bf08a5b7fd4b04618df64434"
+                        },
+                        "surface_digest": "sha256:2efa0ea426aa629e6f3d02a5f1a68aa00ca5f03edb331b911ab5ce49bf115da3",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "weather",
+                        "title": "Weather",
+                        "state_ref": "urn:kristal:state:kristal-weather",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:7699cd9fdf994b3fc9c6af922060bb9221d0454e6f1d8401f13fa0607e582efb"
+                        },
+                        "surface_digest": "sha256:edb795256d4e555afb5dbed21dd2e10f12f428eb59edbfe247a8bb6206df4da0",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [],
+                    "step_ref": "ksm-roadworks-t0-task-01"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-roadworks/T0] Examiner les qualifications et plages volontaires",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-roadworks",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T0",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-roadworks-t0",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-roadworks",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:30e0a00ca0a9b132590b96f75cf38749ca6865a42805b68a872812da6fd7d114"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-roadworks:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:0341800db1a0771e4ff7ac36a07e12d2150435b3b20e48b056a7ab4f27a7c243"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "civilengineering",
+                        "title": "CivilEngineering",
+                        "state_ref": "urn:kristal:state:civilengineering",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:c7c8ae8ab00abd528514c04908214521cd907319bf08a5b7fd4b04618df64434"
+                        },
+                        "surface_digest": "sha256:2efa0ea426aa629e6f3d02a5f1a68aa00ca5f03edb331b911ab5ce49bf115da3",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "weather",
+                        "title": "Weather",
+                        "state_ref": "urn:kristal:state:kristal-weather",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:7699cd9fdf994b3fc9c6af922060bb9221d0454e6f1d8401f13fa0607e582efb"
+                        },
+                        "surface_digest": "sha256:edb795256d4e555afb5dbed21dd2e10f12f428eb59edbfe247a8bb6206df4da0",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [],
+                    "step_ref": "ksm-roadworks-t0-task-02"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-roadworks/T0] Faire approuver le plan de circulation",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-roadworks",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T0",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-roadworks-t0",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-roadworks",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:30e0a00ca0a9b132590b96f75cf38749ca6865a42805b68a872812da6fd7d114"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-roadworks:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:0341800db1a0771e4ff7ac36a07e12d2150435b3b20e48b056a7ab4f27a7c243"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "civilengineering",
+                        "title": "CivilEngineering",
+                        "state_ref": "urn:kristal:state:civilengineering",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:c7c8ae8ab00abd528514c04908214521cd907319bf08a5b7fd4b04618df64434"
+                        },
+                        "surface_digest": "sha256:2efa0ea426aa629e6f3d02a5f1a68aa00ca5f03edb331b911ab5ce49bf115da3",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "weather",
+                        "title": "Weather",
+                        "state_ref": "urn:kristal:state:kristal-weather",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:7699cd9fdf994b3fc9c6af922060bb9221d0454e6f1d8401f13fa0607e582efb"
+                        },
+                        "surface_digest": "sha256:edb795256d4e555afb5dbed21dd2e10f12f428eb59edbfe247a8bb6206df4da0",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [],
+                    "step_ref": "ksm-roadworks-t0-task-03"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "create_signal",
+      "ref": "signal.main",
+      "workflow_ref": "workflow.main",
+      "input": {
+        "source": "api",
+        "external_reference": "ksm-roadworks-t0:0.5.0",
+        "type": "ksm_roadworks_t0",
+        "category": "request",
+        "severity": "MODERATE",
+        "label": "2.11",
+        "title": "[ksm-roadworks/T0] Préparer la rue des Érables",
+        "description": "Les équipes se relaient; préparons les matériaux avant de fermer la rue. / Je dois pouvoir accéder à mon commerce. Annoncez les plages de fermeture.",
+        "payload": {
+          "synthetic": true,
+          "epistemic_status": "synthetic_demo_fixture",
+          "world_key": "ksm-roadworks",
+          "universe_key": "koali-scenario-mosaic",
+          "checkpoint": "T0",
+          "release": "0.5.0",
+          "review_only": true,
+          "scenario_topic_ref": "ksm-roadworks-t0",
+          "kristal_source": {
+            "state_ref": "urn:kristal:state:ksm-roadworks",
+            "state_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:30e0a00ca0a9b132590b96f75cf38749ca6865a42805b68a872812da6fd7d114"
+            },
+            "artifact_id": "urn:kristal:state:ksm-roadworks:scenario",
+            "artifact_commitment": {
+              "profile": "kristal.logical/jcs-sha256-v1",
+              "digest": "sha256:0341800db1a0771e4ff7ac36a07e12d2150435b3b20e48b056a7ab4f27a7c243"
+            },
+            "logical_contract": {
+              "id": "koali.scenario-mosaic.world",
+              "version": "1.0-candidate"
+            },
+            "collection_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+            },
+            "source_revision": "0.5.0"
+          },
+          "knowledge_references": [
+            {
+              "slug": "civilengineering",
+              "title": "CivilEngineering",
+              "state_ref": "urn:kristal:state:civilengineering",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:c7c8ae8ab00abd528514c04908214521cd907319bf08a5b7fd4b04618df64434"
+              },
+              "surface_digest": "sha256:2efa0ea426aa629e6f3d02a5f1a68aa00ca5f03edb331b911ab5ce49bf115da3",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            },
+            {
+              "slug": "weather",
+              "title": "Weather",
+              "state_ref": "urn:kristal:state:kristal-weather",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:7699cd9fdf994b3fc9c6af922060bb9221d0454e6f1d8401f13fa0607e582efb"
+              },
+              "surface_digest": "sha256:edb795256d4e555afb5dbed21dd2e10f12f428eb59edbfe247a8bb6206df4da0",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            }
+          ],
+          "knowledge_gaps": []
+        }
+      }
+    },
+    {
+      "op": "wait_signal",
+      "signal_ref": "signal.main",
+      "timeout_seconds": 30
+    }
+  ]
+}

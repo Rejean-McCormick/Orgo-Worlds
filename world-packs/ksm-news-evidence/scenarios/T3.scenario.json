@@ -1,0 +1,283 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ksm-news-evidence-t3-050",
+    "title": "[DEMO] T3 — Demande de revue",
+    "description": "Je veux examiner les conséquences avant de corriger mon article. / Une dépendance ne veut pas dire que toutes les affirmations deviennent fausses.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ksm-news-evidence-t3.050"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.main",
+      "code": "ksm_news_evidence_t3_050",
+      "content": {
+        "rules": [
+          {
+            "id": "ksm_news_evidence_t3_050",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ksm_news_evidence_t3"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "title": "$signal.title",
+                  "description": "$signal.description",
+                  "label": "$signal.label",
+                  "severity": "$signal.severity",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-news-evidence",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T3",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-news-evidence-t3",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-news-evidence",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:5bbf6baed98b7afc9447eac294eb3625a2a076f445a64127926f63f38d12cd08"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-news-evidence:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:45be8a3e6f136ce6fad59bc6ffacb0232a9443f5a58826896dfd46abe128f58c"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "media",
+                        "title": "Media",
+                        "state_ref": "urn:kristal:state:media",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:b59301b5cfe23c97feefdcaacc19917d2352738d8e7256265d6d77b76285b94e"
+                        },
+                        "surface_digest": "sha256:c063192ce751f4e63c82b1f9ecf7d004368d499351894a2cf73a0fe925b4ac79",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Independent source verification and editorial decision."
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-news-evidence/T3] Évaluer les affirmations affectées",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-news-evidence",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T3",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-news-evidence-t3",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-news-evidence",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:5bbf6baed98b7afc9447eac294eb3625a2a076f445a64127926f63f38d12cd08"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-news-evidence:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:45be8a3e6f136ce6fad59bc6ffacb0232a9443f5a58826896dfd46abe128f58c"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "media",
+                        "title": "Media",
+                        "state_ref": "urn:kristal:state:media",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:b59301b5cfe23c97feefdcaacc19917d2352738d8e7256265d6d77b76285b94e"
+                        },
+                        "surface_digest": "sha256:c063192ce751f4e63c82b1f9ecf7d004368d499351894a2cf73a0fe925b4ac79",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Independent source verification and editorial decision."
+                    ],
+                    "step_ref": "ksm-news-evidence-t3-task-01"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-news-evidence/T3] Consigner les décisions de revue",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-news-evidence",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T3",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-news-evidence-t3",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-news-evidence",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:5bbf6baed98b7afc9447eac294eb3625a2a076f445a64127926f63f38d12cd08"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-news-evidence:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:45be8a3e6f136ce6fad59bc6ffacb0232a9443f5a58826896dfd46abe128f58c"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "media",
+                        "title": "Media",
+                        "state_ref": "urn:kristal:state:media",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:b59301b5cfe23c97feefdcaacc19917d2352738d8e7256265d6d77b76285b94e"
+                        },
+                        "surface_digest": "sha256:c063192ce751f4e63c82b1f9ecf7d004368d499351894a2cf73a0fe925b4ac79",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Independent source verification and editorial decision."
+                    ],
+                    "step_ref": "ksm-news-evidence-t3-task-02"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "create_signal",
+      "ref": "signal.main",
+      "workflow_ref": "workflow.main",
+      "input": {
+        "source": "api",
+        "external_reference": "ksm-news-evidence-t3:0.5.0",
+        "type": "ksm_news_evidence_t3",
+        "category": "request",
+        "severity": "MODERATE",
+        "label": "2.11",
+        "title": "[ksm-news-evidence/T3] Demande de revue",
+        "description": "Je veux examiner les conséquences avant de corriger mon article. / Une dépendance ne veut pas dire que toutes les affirmations deviennent fausses.",
+        "payload": {
+          "synthetic": true,
+          "epistemic_status": "synthetic_demo_fixture",
+          "world_key": "ksm-news-evidence",
+          "universe_key": "koali-scenario-mosaic",
+          "checkpoint": "T3",
+          "release": "0.5.0",
+          "review_only": true,
+          "scenario_topic_ref": "ksm-news-evidence-t3",
+          "kristal_source": {
+            "state_ref": "urn:kristal:state:ksm-news-evidence",
+            "state_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:5bbf6baed98b7afc9447eac294eb3625a2a076f445a64127926f63f38d12cd08"
+            },
+            "artifact_id": "urn:kristal:state:ksm-news-evidence:scenario",
+            "artifact_commitment": {
+              "profile": "kristal.logical/jcs-sha256-v1",
+              "digest": "sha256:45be8a3e6f136ce6fad59bc6ffacb0232a9443f5a58826896dfd46abe128f58c"
+            },
+            "logical_contract": {
+              "id": "koali.scenario-mosaic.world",
+              "version": "1.0-candidate"
+            },
+            "collection_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+            },
+            "source_revision": "0.5.0"
+          },
+          "knowledge_references": [
+            {
+              "slug": "media",
+              "title": "Media",
+              "state_ref": "urn:kristal:state:media",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:b59301b5cfe23c97feefdcaacc19917d2352738d8e7256265d6d77b76285b94e"
+              },
+              "surface_digest": "sha256:c063192ce751f4e63c82b1f9ecf7d004368d499351894a2cf73a0fe925b4ac79",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            }
+          ],
+          "knowledge_gaps": [
+            "Independent source verification and editorial decision."
+          ]
+        }
+      }
+    },
+    {
+      "op": "wait_signal",
+      "signal_ref": "signal.main",
+      "timeout_seconds": 30
+    }
+  ]
+}

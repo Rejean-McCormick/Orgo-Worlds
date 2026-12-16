@@ -1,0 +1,410 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ksm-math-atlas-t5-050",
+    "title": "[DEMO] T5 — Une contribution admise dans le scénario",
+    "description": "L’idée originale reste attribuée; les corrections sont reconnues séparément. / Les soutiens précoces justifiés peuvent recevoir une reconnaissance distincte après confirmation.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ksm-math-atlas-t5.050"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.main",
+      "code": "ksm_math_atlas_t5_050",
+      "content": {
+        "rules": [
+          {
+            "id": "ksm_math_atlas_t5_050",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ksm_math_atlas_t5"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "title": "$signal.title",
+                  "description": "$signal.description",
+                  "label": "$signal.label",
+                  "severity": "$signal.severity",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-math-atlas",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T5",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-math-atlas-t5",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-math-atlas",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:d70d74f44d26ab4800cf186ca2bb944ade226d64529bca2c5bc51d74d9fb38e5"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-math-atlas:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:a2e7ebd76b56b7859ef1d186c33b1805e5412358d0d58ca0b00f93f2ff394665"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "prime-numbers",
+                        "title": "prime-numbers",
+                        "state_ref": "urn:kristal:state:prime-numbers",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:ec0c647012acf3906009f33ce5d4cf86fc6bc2848be1b7d36d87aa511a688c91"
+                        },
+                        "surface_digest": "sha256:887d15e345834d89c0d9557018a45d5d01314d220667eec45d99a5cb1397c7b9",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "logic",
+                        "title": "Logic",
+                        "state_ref": "urn:kristal:state:logic",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:42f614e25d5d2f6ba82bf4b16c59e2423da55eed012861cdc7c1bf7a2d2cc996"
+                        },
+                        "surface_digest": "sha256:ad90c3fdd7eb5e80604879861438fa303738ea59f3ad797685a59fe1533e6301",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact Math Atlas proof/attribution Kristal not identified; prime-numbers and logic are context only."
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-math-atlas/T5] Examiner l’admission candidate au Kristal Math",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-math-atlas",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T5",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-math-atlas-t5",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-math-atlas",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:d70d74f44d26ab4800cf186ca2bb944ade226d64529bca2c5bc51d74d9fb38e5"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-math-atlas:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:a2e7ebd76b56b7859ef1d186c33b1805e5412358d0d58ca0b00f93f2ff394665"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "prime-numbers",
+                        "title": "prime-numbers",
+                        "state_ref": "urn:kristal:state:prime-numbers",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:ec0c647012acf3906009f33ce5d4cf86fc6bc2848be1b7d36d87aa511a688c91"
+                        },
+                        "surface_digest": "sha256:887d15e345834d89c0d9557018a45d5d01314d220667eec45d99a5cb1397c7b9",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "logic",
+                        "title": "Logic",
+                        "state_ref": "urn:kristal:state:logic",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:42f614e25d5d2f6ba82bf4b16c59e2423da55eed012861cdc7c1bf7a2d2cc996"
+                        },
+                        "surface_digest": "sha256:ad90c3fdd7eb5e80604879861438fa303738ea59f3ad797685a59fe1533e6301",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact Math Atlas proof/attribution Kristal not identified; prime-numbers and logic are context only."
+                    ],
+                    "step_ref": "ksm-math-atlas-t5-task-01"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-math-atlas/T5] Vérifier le registre d’attribution et le discernement",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-math-atlas",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T5",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-math-atlas-t5",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-math-atlas",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:d70d74f44d26ab4800cf186ca2bb944ade226d64529bca2c5bc51d74d9fb38e5"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-math-atlas:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:a2e7ebd76b56b7859ef1d186c33b1805e5412358d0d58ca0b00f93f2ff394665"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "prime-numbers",
+                        "title": "prime-numbers",
+                        "state_ref": "urn:kristal:state:prime-numbers",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:ec0c647012acf3906009f33ce5d4cf86fc6bc2848be1b7d36d87aa511a688c91"
+                        },
+                        "surface_digest": "sha256:887d15e345834d89c0d9557018a45d5d01314d220667eec45d99a5cb1397c7b9",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "logic",
+                        "title": "Logic",
+                        "state_ref": "urn:kristal:state:logic",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:42f614e25d5d2f6ba82bf4b16c59e2423da55eed012861cdc7c1bf7a2d2cc996"
+                        },
+                        "surface_digest": "sha256:ad90c3fdd7eb5e80604879861438fa303738ea59f3ad797685a59fe1533e6301",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact Math Atlas proof/attribution Kristal not identified; prime-numbers and logic are context only."
+                    ],
+                    "step_ref": "ksm-math-atlas-t5-task-02"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "title": "[ksm-math-atlas/T5] Conserver aussi les objections pertinentes",
+                  "description": "Activité de simulation à examiner. Aucun mandat réel, aucune validation ni affectation implicite.",
+                  "label": "$signal.label",
+                  "type": "scenario",
+                  "category": "request",
+                  "case_id": "$case",
+                  "priority": "MEDIUM",
+                  "metadata": {
+                    "synthetic": true,
+                    "epistemic_status": "synthetic_demo_fixture",
+                    "world_key": "ksm-math-atlas",
+                    "universe_key": "koali-scenario-mosaic",
+                    "checkpoint": "T5",
+                    "release": "0.5.0",
+                    "review_only": true,
+                    "scenario_topic_ref": "ksm-math-atlas-t5",
+                    "kristal_source": {
+                      "state_ref": "urn:kristal:state:ksm-math-atlas",
+                      "state_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:d70d74f44d26ab4800cf186ca2bb944ade226d64529bca2c5bc51d74d9fb38e5"
+                      },
+                      "artifact_id": "urn:kristal:state:ksm-math-atlas:scenario",
+                      "artifact_commitment": {
+                        "profile": "kristal.logical/jcs-sha256-v1",
+                        "digest": "sha256:a2e7ebd76b56b7859ef1d186c33b1805e5412358d0d58ca0b00f93f2ff394665"
+                      },
+                      "logical_contract": {
+                        "id": "koali.scenario-mosaic.world",
+                        "version": "1.0-candidate"
+                      },
+                      "collection_commitment": {
+                        "profile": "kristal.state-commitment/jcs-sha256-v1",
+                        "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+                      },
+                      "source_revision": "0.5.0"
+                    },
+                    "knowledge_references": [
+                      {
+                        "slug": "prime-numbers",
+                        "title": "prime-numbers",
+                        "state_ref": "urn:kristal:state:prime-numbers",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:ec0c647012acf3906009f33ce5d4cf86fc6bc2848be1b7d36d87aa511a688c91"
+                        },
+                        "surface_digest": "sha256:887d15e345834d89c0d9557018a45d5d01314d220667eec45d99a5cb1397c7b9",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      },
+                      {
+                        "slug": "logic",
+                        "title": "Logic",
+                        "state_ref": "urn:kristal:state:logic",
+                        "state_logical_commitment": {
+                          "profile": "kristal.state-commitment/jcs-sha256-v1",
+                          "digest": "sha256:42f614e25d5d2f6ba82bf4b16c59e2423da55eed012861cdc7c1bf7a2d2cc996"
+                        },
+                        "surface_digest": "sha256:ad90c3fdd7eb5e80604879861438fa303738ea59f3ad797685a59fe1533e6301",
+                        "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+                        "availability": "verified_hosted_surface_bytes",
+                        "authority": "context_only"
+                      }
+                    ],
+                    "knowledge_gaps": [
+                      "Exact Math Atlas proof/attribution Kristal not identified; prime-numbers and logic are context only."
+                    ],
+                    "step_ref": "ksm-math-atlas-t5-task-03"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "create_signal",
+      "ref": "signal.main",
+      "workflow_ref": "workflow.main",
+      "input": {
+        "source": "api",
+        "external_reference": "ksm-math-atlas-t5:0.5.0",
+        "type": "ksm_math_atlas_t5",
+        "category": "request",
+        "severity": "MODERATE",
+        "label": "2.11",
+        "title": "[ksm-math-atlas/T5] Une contribution admise dans le scénario",
+        "description": "L’idée originale reste attribuée; les corrections sont reconnues séparément. / Les soutiens précoces justifiés peuvent recevoir une reconnaissance distincte après confirmation.",
+        "payload": {
+          "synthetic": true,
+          "epistemic_status": "synthetic_demo_fixture",
+          "world_key": "ksm-math-atlas",
+          "universe_key": "koali-scenario-mosaic",
+          "checkpoint": "T5",
+          "release": "0.5.0",
+          "review_only": true,
+          "scenario_topic_ref": "ksm-math-atlas-t5",
+          "kristal_source": {
+            "state_ref": "urn:kristal:state:ksm-math-atlas",
+            "state_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:d70d74f44d26ab4800cf186ca2bb944ade226d64529bca2c5bc51d74d9fb38e5"
+            },
+            "artifact_id": "urn:kristal:state:ksm-math-atlas:scenario",
+            "artifact_commitment": {
+              "profile": "kristal.logical/jcs-sha256-v1",
+              "digest": "sha256:a2e7ebd76b56b7859ef1d186c33b1805e5412358d0d58ca0b00f93f2ff394665"
+            },
+            "logical_contract": {
+              "id": "koali.scenario-mosaic.world",
+              "version": "1.0-candidate"
+            },
+            "collection_commitment": {
+              "profile": "kristal.state-commitment/jcs-sha256-v1",
+              "digest": "sha256:675f6a68fe84aef6b88ddbe84140e47f1afbfdbfadd8c3fc49123a7ee0f207f3"
+            },
+            "source_revision": "0.5.0"
+          },
+          "knowledge_references": [
+            {
+              "slug": "prime-numbers",
+              "title": "prime-numbers",
+              "state_ref": "urn:kristal:state:prime-numbers",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:ec0c647012acf3906009f33ce5d4cf86fc6bc2848be1b7d36d87aa511a688c91"
+              },
+              "surface_digest": "sha256:887d15e345834d89c0d9557018a45d5d01314d220667eec45d99a5cb1397c7b9",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            },
+            {
+              "slug": "logic",
+              "title": "Logic",
+              "state_ref": "urn:kristal:state:logic",
+              "state_logical_commitment": {
+                "profile": "kristal.state-commitment/jcs-sha256-v1",
+                "digest": "sha256:42f614e25d5d2f6ba82bf4b16c59e2423da55eed012861cdc7c1bf7a2d2cc996"
+              },
+              "surface_digest": "sha256:ad90c3fdd7eb5e80604879861438fa303738ea59f3ad797685a59fe1533e6301",
+              "usage": "context_reference_only_not_evidence_of_scenario_or_authority",
+              "availability": "verified_hosted_surface_bytes",
+              "authority": "context_only"
+            }
+          ],
+          "knowledge_gaps": [
+            "Exact Math Atlas proof/attribution Kristal not identified; prime-numbers and logic are context only."
+          ]
+        }
+      }
+    },
+    {
+      "op": "wait_signal",
+      "signal_ref": "signal.main",
+      "timeout_seconds": 30
+    }
+  ]
+}
