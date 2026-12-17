@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { startEducationPeer } from '../../../modules/worlds/education-peer';
 import {
   Body,
   Controller,
@@ -140,7 +142,16 @@ class StandaloneApiModule {}
 async function bootstrap() {
   // Refuse BEFORE creating a listener or loading control-plane state.
   const host = assertSafeStandaloneBinding(process.env);
+  if (process.env.ORGO_EDUCATION_RUNTIME === 'local-qualification' && (!process.env.ORGO_WORLDS_STATE_FILE || !existsSync(process.env.ORGO_WORLDS_STATE_FILE))) throw Error('A provisioned Worlds store is required for qualification');
   const app = await NestFactory.create(StandaloneApiModule);
+  // Qualification mode: freeze the header-driven standalone control plane entirely.
+  if (process.env.ORGO_EDUCATION_RUNTIME === 'local-qualification') {
+    const peer = await startEducationPeer(app.get(WorldsService));
+    const close = () => { peer.close(); void app.close(); };
+    process.once('SIGINT', close); process.once('SIGTERM', close);
+    console.log('Worlds education peer: local qualification, control plane not exposed');
+    return;
+  }
   // CORS is not authentication. Restrict browser origins and, independently,
   // reject nonlocal TCP peers and foreign Origin headers on every request.
   app.use((req: { socket?: { remoteAddress?: string }; headers?: { origin?: string } },
