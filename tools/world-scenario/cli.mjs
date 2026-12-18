@@ -53,7 +53,11 @@ try {
     const base=resolve(worldsRoot,'world-packs');
     const names=existsSync(base) ? (await readdir(base,{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name) : [];
     for (const name of names) {
-      try { const p=await loadWorld(name); console.log(`${name}\t${p.doc.world?.title||''}\t${p.doc.world?.release||''}`); } catch {}
+      try {
+        const p=await loadWorld(name), w=p.doc.world;
+        const title=w?.key==='ksm-health-continuity' && w?.release==='0.5.0' && w?.title==='MediKristal — une médecine augmentée par la connaissance' ? 'Klinik et Pathos — une médecine augmentée par la connaissance' : w?.title||'';
+        console.log(`${name}\t${title}\t${w?.release||''}`);
+      } catch {}
     }
   }
   else if (command==='show') {
