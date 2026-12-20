@@ -2,7 +2,7 @@
   "format": "orgo.world.pack.v1",
   "world": {
     "key": "ksm-health-continuity",
-    "title": "MediKristal — une médecine augmentée par la connaissance",
+    "title": "Klinik et Pathos — une médecine augmentée par la connaissance",
     "description": "Les professionnels examinent des observations, hypothèses, examens et contre-indications dans un modèle structuré issu de références reconnues. Ils peuvent consulter les connaissances ou utiliser des processus qualifiés orchestrés par Orgo. Les échanges minimisent les identités civiles et distinguent les observations des conclusions; les professionnels gardent l’autorité clinique.",
     "synthetic": true,
     "release": "0.5.0"

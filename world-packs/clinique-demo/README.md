@@ -17,7 +17,7 @@ Monde fictif compatible avec la structure `orgo.world.pack.v1`. Les trois checkp
 
 Pour CL-S03, la présence est attestée par les intervenants dans la simulation. Le compte restreint confirme la présence au début et à la fin de la consultation fictive. Les autres comptes ne voient pas ses tâches restreintes. Les salariés du monde disposent de la lecture dans Orgo. La console authentifiée applique la règle de collaboration et effectue la transition côté Orgo avec une raison qui identifie le compte qui l’a déclenchée. L’événement Orgo est signé par l’acteur de service de la simulation.
 
-L’inventaire sert uniquement à choisir l’option simulée et à indiquer un délai fictif. Les données de résultat dans ce pack appartiennent à la simulation. Rattacher ces événements à un épisode du runtime MediKristal nécessitera son adaptateur.
+L’inventaire sert uniquement à choisir l’option simulée et à indiquer un délai fictif. Les données de résultat dans ce pack appartiennent à la simulation. Rattacher ces événements à un épisode du runtime Klinik nécessitera son adaptateur.
 
 ## Files dans Kor
 

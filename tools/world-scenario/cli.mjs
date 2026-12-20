@@ -55,7 +55,7 @@ try {
     for (const name of names) {
       try {
         const p=await loadWorld(name), w=p.doc.world;
-        const title=w?.key==='ksm-health-continuity' && w?.release==='0.5.0' && w?.title==='MediKristal — une médecine augmentée par la connaissance' ? 'Klinik et Pathos — une médecine augmentée par la connaissance' : w?.title||'';
+        const title=w?.title||'';
         console.log(`${name}\t${title}\t${w?.release||''}`);
       } catch {}
     }

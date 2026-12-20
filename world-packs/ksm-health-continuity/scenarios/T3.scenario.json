@@ -76,7 +76,7 @@
                       }
                     ],
                     "knowledge_gaps": [
-                      "Medicine/MediKristal native clinical reference surface incomplete in snapshot; no clinical advice."
+                      "Klinik and Pathos: local clinical reference integration is not independently qualified; no clinical advice."
                     ]
                   }
                 }
@@ -137,7 +137,7 @@
                       }
                     ],
                     "knowledge_gaps": [
-                      "Medicine/MediKristal native clinical reference surface incomplete in snapshot; no clinical advice."
+                      "Klinik and Pathos: local clinical reference integration is not independently qualified; no clinical advice."
                     ],
                     "step_ref": "ksm-health-continuity-t3-task-01"
                   }
@@ -199,7 +199,7 @@
                       }
                     ],
                     "knowledge_gaps": [
-                      "Medicine/MediKristal native clinical reference surface incomplete in snapshot; no clinical advice."
+                      "Klinik and Pathos: local clinical reference integration is not independently qualified; no clinical advice."
                     ],
                     "step_ref": "ksm-health-continuity-t3-task-02"
                   }
@@ -269,7 +269,7 @@
             }
           ],
           "knowledge_gaps": [
-            "Medicine/MediKristal native clinical reference surface incomplete in snapshot; no clinical advice."
+            "Klinik and Pathos: local clinical reference integration is not independently qualified; no clinical advice."
           ]
         }
       }

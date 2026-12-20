@@ -124,8 +124,6 @@ class App(tk.Tk):
         self._write("\n=== WORLD ===\n")
         world = self.pack["world"]
         title = world["title"]
-        if world.get("key") == "ksm-health-continuity" and world.get("release") == "0.5.0" and title == "MediKristal — une médecine augmentée par la connaissance":
-            title = "Klinik et Pathos — une médecine augmentée par la connaissance"
         self._write(f"{title}\nrelease: {world.get('release')}\n")
         self._write(f"checkpoint: {self.checkpoint.get()}\nmutates Orgo: {row.get('mutates_orgo')}\n")
         try: self._write(f"scenario: {self._scenario()}\n")
