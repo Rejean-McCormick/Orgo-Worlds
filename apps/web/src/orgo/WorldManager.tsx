@@ -91,7 +91,7 @@ export function WorldManager() {
   }
 
   if (!actor) {
-    return <main className="world-manager-shell"><p>{error || "Chargement…"}</p></main>;
+    return <main className="world-manager-shell"><p><a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Wormhole" title="Ouvrir Wormhole">kOA</a> · {error || "Chargement…"}</p></main>;
   }
   const hasWorldAdmin = actor.permissions.includes("*") || actor.permissions.includes("worlds:manage");
   const canManageSelected =
@@ -101,7 +101,7 @@ export function WorldManager() {
     <main className="world-manager-shell">
       <header className="world-manager-header">
         <div>
-          <p className="eyebrow">ORGO WORLDS · CONTROL PLANE</p>
+          <p className="eyebrow"><a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Wormhole" title="Ouvrir Wormhole">kOA</a> · ORGO WORLDS · CONTROL PLANE</p>
           <h1>World Manager</h1>
           <p>Créer, publier et administrer les Worlds sans toucher directement aux données runtime.</p>
         </div>

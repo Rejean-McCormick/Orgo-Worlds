@@ -430,7 +430,8 @@ button,input{{font:inherit;min-height:44px;border-radius:8px;border:1px solid #9
 input{{width:100%;box-sizing:border-box;padding:.35rem .55rem;margin-bottom:.55rem}}
 button{{background:#125448;color:#fff;padding:.4rem .75rem;margin:0 .3rem .4rem 0;cursor:pointer}}
 a{{color:#125448}} small{{display:block}}
-</style><header>{DATA["title"]} · Simulation</header><main>{page}</main></html>"""
+header a{{color:inherit}}
+</style><header><a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Wormhole" title="Ouvrir Wormhole">kOA</a> · {DATA["title"]} · Simulation</header><main>{page}</main></html>"""
         raw = content.encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "text/html; charset=utf-8")

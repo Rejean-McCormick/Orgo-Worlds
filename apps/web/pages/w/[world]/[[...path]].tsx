@@ -33,7 +33,10 @@ export default function WorldPage() {
         <title>Orgo Worlds · {runtime?.world.title ?? world}</title>
       </Head>
       <main style={{ maxWidth: 960, margin: '0 auto', padding: 24, fontFamily: 'system-ui' }}>
-        <WorldSwitcher client={client} actor={client.actor} worldKey={world} />
+        <header style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+          <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Wormhole" title="Ouvrir Wormhole">kOA</a>
+          <WorldSwitcher client={client} actor={client.actor} worldKey={world} />
+        </header>
         <p style={{ marginTop: 32, textTransform: 'uppercase', letterSpacing: '.12em' }}>
           ORGO WORLDS · RUNTIME
         </p>
