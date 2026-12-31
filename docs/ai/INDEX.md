@@ -5,6 +5,19 @@
 <!-- kOA Doc Server · Docs IA · lot 03 · projet : Orgo_Worlds · proposition dérivée à valider -->
 # Navigation IA — Orgo_Worlds
 
+## Utiliser le dépôt actuel
+
+| Tâche | Point d'entrée et vérification |
+| --- | --- |
+| Ouvrir le service local | Depuis la racine, avec les dépendances du verrou installées, utiliser `npm run dev:api`. Le [contrat Koali](../../koali.integration.json) expose par défaut `GET http://127.0.0.1:21113/api/runtime` et attend HTTP 200. En profil Koali, relever le port effectivement résolu. Le client de développement autonome se lance avec `npm run dev:web` et utilise le port 21112. |
+| Lire le contexte d'un World | Consulter le [contrôleur](../../apps/api/src/orgo/adapters/inbound/http/worlds.controller.ts) pour les routes `GET /api/control/worlds`, le détail, les releases et les memberships. Utiliser le contexte et les droits du profil testé. Un résultat sur `/api/runtime` établit la disponibilité du service et ne vérifie pas l'accès à un World donné. |
+| Valider un pack ou le runtime | Utiliser `npm run validate` pour le contrôle des packs et le Tandem autonome. Pour un changement d'isolation à l'exécution, choisir `npm run test:tandem-runtime`. Voir les [scripts](../../package.json) pour le détail des suites. |
+| Préparer FakePlant | Le [guide du pack](../../world-packs/fakeplant/README.md) décrit `validate-all` et `plan` en lecture seule. Vérifier le checkout Orgo et le World visés. `inject --apply` crée un Case et une Task dans Orgo et exige une cible de test isolée et un accord explicite. Les créations, promotions, modifications d'affiliation et archivages via l'API de contrôle modifient aussi l'état. |
+
+Relever la révision, le profil, le World, la commande ou la sonde et le résultat observé. Les preuves de pack, de démarrage local et d'effet Orgo couvrent des étapes différentes.
+
+## Repères de la capture du 20 novembre 2026
+
 **Objet constaté :** Packs de mondes et simulations pour Orgo, dont FakePlant et scénarios éducatifs.
 
 **Frontière de responsabilité :** Les packs sont des données/scénarios; Orgo détient les effets opérationnels et la séparation avec les Kristals de référence.

@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
+import { WormholeMark } from '../../../src/orgo/WormholeMark';
 import {
   BrowserWorldsClient,
   WorldSwitcher,
@@ -32,12 +33,12 @@ export default function WorldPage() {
       <Head>
         <title>Orgo Worlds · {runtime?.world.title ?? world}</title>
       </Head>
-      <main style={{ maxWidth: 960, margin: '0 auto', padding: 24, fontFamily: 'system-ui' }}>
-        <header style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-          <a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Wormhole" title="Ouvrir Wormhole">kOA</a>
+      <main className="world-manager-shell world-runtime">
+        <header className="world-identity">
+          <WormholeMark />
           <WorldSwitcher client={client} actor={client.actor} worldKey={world} />
         </header>
-        <p style={{ marginTop: 32, textTransform: 'uppercase', letterSpacing: '.12em' }}>
+        <p className="eyebrow">
           ORGO WORLDS · RUNTIME
         </p>
         <h1>{runtime?.world.title ?? world}</h1>

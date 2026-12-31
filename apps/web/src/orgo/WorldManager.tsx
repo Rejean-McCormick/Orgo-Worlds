@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { ApiError, BrowserWorldsClient, type Actor } from "./WorldSwitcher";
+import { WormholeMark } from "./WormholeMark";
 
 type Release = {
   id: string;
@@ -91,7 +92,11 @@ export function WorldManager() {
   }
 
   if (!actor) {
-    return <main className="world-manager-shell"><p><a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Wormhole" title="Ouvrir Wormhole">kOA</a> · {error || "Chargement…"}</p></main>;
+    return (
+      <main className="world-manager-shell">
+        <header className="world-identity"><WormholeMark /><p>{error || "Chargement…"}</p></header>
+      </main>
+    );
   }
   const hasWorldAdmin = actor.permissions.includes("*") || actor.permissions.includes("worlds:manage");
   const canManageSelected =
@@ -101,7 +106,10 @@ export function WorldManager() {
     <main className="world-manager-shell">
       <header className="world-manager-header">
         <div>
-          <p className="eyebrow"><a href="http://127.0.0.1:47653/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir Wormhole" title="Ouvrir Wormhole">kOA</a> · ORGO WORLDS · CONTROL PLANE</p>
+          <div className="world-identity">
+            <WormholeMark />
+            <p className="eyebrow">ORGO WORLDS · CONTROL PLANE</p>
+          </div>
           <h1>World Manager</h1>
           <p>Créer, publier et administrer les Worlds sans toucher directement aux données runtime.</p>
         </div>
@@ -117,6 +125,7 @@ export function WorldManager() {
             <button
               key={world.id}
               className={`world-card ${world.key === selectedKey ? "selected" : ""}`}
+              aria-pressed={world.key === selectedKey}
               onClick={() => setSelectedKey(world.key)}
             >
               <strong>{world.title}</strong>
