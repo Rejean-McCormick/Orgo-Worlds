@@ -1,0 +1,188 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ecole-deux-ruisseaux-communaute-v1",
+    "title": "Préparer la rencontre des familles",
+    "description": "Préparation et suivi de la rentrée dans une école fictive.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ecole-deux-ruisseaux.communaute"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.communaute",
+      "code": "ecole_communaute",
+      "content": {
+        "rules": [
+          {
+            "id": "ecole_communaute_v1",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ecole_communaute"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-communaute",
+                  "visibility": "INTERNAL",
+                  "label": "7.11",
+                  "title": "Préparer la rencontre des familles",
+                  "description": "Dossier de gestion de l’équipe communaute. Simulation scolaire.",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-communaute",
+                    "project_key": "equipe-communaute",
+                    "department": "communaute",
+                    "case_ref": "case.communaute"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-communaute",
+                  "visibility": "INTERNAL",
+                  "label": "7.11",
+                  "title": "Rédiger l’invitation aux familles",
+                  "description": "Préparer un message avec date, lieu, accès et modalités de participation, à relire par le secrétariat.",
+                  "type": "school_management",
+                  "category": "request",
+                  "priority": "HIGH",
+                  "case_id": "$case",
+                  "assignee_role": "communaute",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-communaute",
+                    "project_key": "equipe-communaute",
+                    "department": "communaute",
+                    "case_ref": "case.communaute",
+                    "task_ref": "task.communaute.invitation"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-communaute",
+                  "visibility": "INTERNAL",
+                  "label": "7.11",
+                  "title": "Coordonner les bénévoles",
+                  "description": "Recenser les postes d’accueil et les disponibilités sans diffuser de coordonnées personnelles.",
+                  "type": "school_management",
+                  "category": "update",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "communaute",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-communaute",
+                    "project_key": "equipe-communaute",
+                    "department": "communaute",
+                    "case_ref": "case.communaute",
+                    "task_ref": "task.communaute.accueil"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-communaute",
+                  "visibility": "INTERNAL",
+                  "label": "7.11",
+                  "title": "Synthétiser les retours de la rencontre",
+                  "description": "Regrouper les idées par sujet et transmettre les demandes prioritaires à la direction.",
+                  "type": "school_management",
+                  "category": "report",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "communaute",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-communaute",
+                    "project_key": "equipe-communaute",
+                    "department": "communaute",
+                    "case_ref": "case.communaute",
+                    "task_ref": "task.communaute.retour"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "simulate_workflow",
+      "workflow_ref": "workflow.communaute",
+      "context": {
+        "source": "API",
+        "type": "ecole_communaute",
+        "category": "request",
+        "label": "7.11",
+        "title": "Préparer la rencontre des familles"
+      }
+    },
+    {
+      "op": "execute_workflow",
+      "ref": "instance.communaute",
+      "workflow_ref": "workflow.communaute",
+      "context": {
+        "source": "API",
+        "type": "ecole_communaute",
+        "category": "request",
+        "label": "7.11",
+        "title": "Préparer la rencontre des familles"
+      }
+    },
+    {
+      "op": "find_case",
+      "ref": "case.communaute",
+      "search": "Préparer la rencontre des familles",
+      "title": "Préparer la rencontre des familles",
+      "metadata": {
+        "case_ref": "case.communaute"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.communaute.invitation",
+      "case_ref": "case.communaute",
+      "search": "Rédiger l’invitation aux familles",
+      "title": "Rédiger l’invitation aux familles",
+      "metadata": {
+        "task_ref": "task.communaute.invitation"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.communaute.accueil",
+      "case_ref": "case.communaute",
+      "search": "Coordonner les bénévoles",
+      "title": "Coordonner les bénévoles",
+      "metadata": {
+        "task_ref": "task.communaute.accueil"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.communaute.retour",
+      "case_ref": "case.communaute",
+      "search": "Synthétiser les retours de la rencontre",
+      "title": "Synthétiser les retours de la rencontre",
+      "metadata": {
+        "task_ref": "task.communaute.retour"
+      }
+    }
+  ]
+}

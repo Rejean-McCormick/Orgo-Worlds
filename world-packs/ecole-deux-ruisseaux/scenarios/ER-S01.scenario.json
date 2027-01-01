@@ -1,0 +1,188 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ecole-deux-ruisseaux-direction-v1",
+    "title": "Préparer le conseil de rentrée",
+    "description": "Préparation et suivi de la rentrée dans une école fictive.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ecole-deux-ruisseaux.direction"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.direction",
+      "code": "ecole_direction",
+      "content": {
+        "rules": [
+          {
+            "id": "ecole_direction_v1",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ecole_direction"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-direction",
+                  "visibility": "INTERNAL",
+                  "label": "1.11",
+                  "title": "Préparer le conseil de rentrée",
+                  "description": "Dossier de gestion de l’équipe direction. Simulation scolaire.",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-direction",
+                    "project_key": "equipe-direction",
+                    "department": "direction",
+                    "case_ref": "case.direction"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-direction",
+                  "visibility": "INTERNAL",
+                  "label": "1.11",
+                  "title": "Préparer l’ordre du jour",
+                  "description": "Recueillir les demandes des sept équipes et distinguer les sujets à décider des points d’information.",
+                  "type": "school_management",
+                  "category": "request",
+                  "priority": "HIGH",
+                  "case_id": "$case",
+                  "assignee_role": "direction",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-direction",
+                    "project_key": "equipe-direction",
+                    "department": "direction",
+                    "case_ref": "case.direction",
+                    "task_ref": "task.direction.ordre"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-direction",
+                  "visibility": "INTERNAL",
+                  "label": "1.11",
+                  "title": "Arbitrer les priorités de septembre",
+                  "description": "Examiner les demandes de locaux et retenir les deux contraintes à traiter en premier.",
+                  "type": "school_management",
+                  "category": "update",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "direction",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-direction",
+                    "project_key": "equipe-direction",
+                    "department": "direction",
+                    "case_ref": "case.direction",
+                    "task_ref": "task.direction.arbitrage"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-direction",
+                  "visibility": "INTERNAL",
+                  "label": "1.11",
+                  "title": "Consigner les mandats du conseil",
+                  "description": "Attribuer un responsable et une échéance à chaque décision confirmée.",
+                  "type": "school_management",
+                  "category": "report",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "direction",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-direction",
+                    "project_key": "equipe-direction",
+                    "department": "direction",
+                    "case_ref": "case.direction",
+                    "task_ref": "task.direction.suivi"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "simulate_workflow",
+      "workflow_ref": "workflow.direction",
+      "context": {
+        "source": "API",
+        "type": "ecole_direction",
+        "category": "request",
+        "label": "1.11",
+        "title": "Préparer le conseil de rentrée"
+      }
+    },
+    {
+      "op": "execute_workflow",
+      "ref": "instance.direction",
+      "workflow_ref": "workflow.direction",
+      "context": {
+        "source": "API",
+        "type": "ecole_direction",
+        "category": "request",
+        "label": "1.11",
+        "title": "Préparer le conseil de rentrée"
+      }
+    },
+    {
+      "op": "find_case",
+      "ref": "case.direction",
+      "search": "Préparer le conseil de rentrée",
+      "title": "Préparer le conseil de rentrée",
+      "metadata": {
+        "case_ref": "case.direction"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.direction.ordre",
+      "case_ref": "case.direction",
+      "search": "Préparer l’ordre du jour",
+      "title": "Préparer l’ordre du jour",
+      "metadata": {
+        "task_ref": "task.direction.ordre"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.direction.arbitrage",
+      "case_ref": "case.direction",
+      "search": "Arbitrer les priorités de septembre",
+      "title": "Arbitrer les priorités de septembre",
+      "metadata": {
+        "task_ref": "task.direction.arbitrage"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.direction.suivi",
+      "case_ref": "case.direction",
+      "search": "Consigner les mandats du conseil",
+      "title": "Consigner les mandats du conseil",
+      "metadata": {
+        "task_ref": "task.direction.suivi"
+      }
+    }
+  ]
+}
