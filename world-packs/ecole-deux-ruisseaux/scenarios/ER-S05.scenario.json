@@ -1,0 +1,188 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ecole-deux-ruisseaux-garde-v1",
+    "title": "Organiser la sortie des classes",
+    "description": "Préparation et suivi de la rentrée dans une école fictive.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ecole-deux-ruisseaux.garde"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.garde",
+      "code": "ecole_garde",
+      "content": {
+        "rules": [
+          {
+            "id": "ecole_garde_v1",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ecole_garde"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-garde",
+                  "visibility": "INTERNAL",
+                  "label": "5.11",
+                  "title": "Organiser la sortie des classes",
+                  "description": "Dossier de gestion de l’équipe garde. Simulation scolaire.",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-garde",
+                    "project_key": "equipe-garde",
+                    "department": "garde",
+                    "case_ref": "case.garde"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-garde",
+                  "visibility": "INTERNAL",
+                  "label": "5.11",
+                  "title": "Délimiter les zones de rassemblement",
+                  "description": "Vérifier le trajet entre les classes et le lieu d’accueil. Prévoir une solution en cas de pluie.",
+                  "type": "school_management",
+                  "category": "request",
+                  "priority": "HIGH",
+                  "case_id": "$case",
+                  "assignee_role": "garde",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-garde",
+                    "project_key": "equipe-garde",
+                    "department": "garde",
+                    "case_ref": "case.garde",
+                    "task_ref": "task.garde.zones"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-garde",
+                  "visibility": "INTERNAL",
+                  "label": "5.11",
+                  "title": "Préparer la rotation de surveillance",
+                  "description": "Vérifier la couverture de chaque créneau avec les collègues du service de garde.",
+                  "type": "school_management",
+                  "category": "update",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "garde",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-garde",
+                    "project_key": "equipe-garde",
+                    "department": "garde",
+                    "case_ref": "case.garde",
+                    "task_ref": "task.garde.rotation"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-garde",
+                  "visibility": "INTERNAL",
+                  "label": "5.11",
+                  "title": "Faire une répétition du départ",
+                  "description": "Simuler les changements de groupe et relever les points à clarifier.",
+                  "type": "school_management",
+                  "category": "report",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "garde",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-garde",
+                    "project_key": "equipe-garde",
+                    "department": "garde",
+                    "case_ref": "case.garde",
+                    "task_ref": "task.garde.essai"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "simulate_workflow",
+      "workflow_ref": "workflow.garde",
+      "context": {
+        "source": "API",
+        "type": "ecole_garde",
+        "category": "request",
+        "label": "5.11",
+        "title": "Organiser la sortie des classes"
+      }
+    },
+    {
+      "op": "execute_workflow",
+      "ref": "instance.garde",
+      "workflow_ref": "workflow.garde",
+      "context": {
+        "source": "API",
+        "type": "ecole_garde",
+        "category": "request",
+        "label": "5.11",
+        "title": "Organiser la sortie des classes"
+      }
+    },
+    {
+      "op": "find_case",
+      "ref": "case.garde",
+      "search": "Organiser la sortie des classes",
+      "title": "Organiser la sortie des classes",
+      "metadata": {
+        "case_ref": "case.garde"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.garde.zones",
+      "case_ref": "case.garde",
+      "search": "Délimiter les zones de rassemblement",
+      "title": "Délimiter les zones de rassemblement",
+      "metadata": {
+        "task_ref": "task.garde.zones"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.garde.rotation",
+      "case_ref": "case.garde",
+      "search": "Préparer la rotation de surveillance",
+      "title": "Préparer la rotation de surveillance",
+      "metadata": {
+        "task_ref": "task.garde.rotation"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.garde.essai",
+      "case_ref": "case.garde",
+      "search": "Faire une répétition du départ",
+      "title": "Faire une répétition du départ",
+      "metadata": {
+        "task_ref": "task.garde.essai"
+      }
+    }
+  ]
+}

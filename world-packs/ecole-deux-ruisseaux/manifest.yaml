@@ -1,0 +1,24 @@
+format: orgo.world.pack.v1
+world:
+  key: ecole-deux-ruisseaux
+  title: École des Deux-Ruisseaux
+  release: 1.0.0
+  synthetic: true
+target:
+  product: Orgo
+  injector_schema: orgo.scenario.v1
+  organization_key: ecole-deux-ruisseaux
+  write_boundary: Orgo/tools/scenario-injector only
+checkpoint_order:
+- ER-S01
+- ER-S02
+- ER-S03
+- ER-S04
+- ER-S05
+- ER-S06
+- ER-S07
+identifiers:
+  demo_id: ecole-deux-ruisseaux-gestion
+  source_ref: urn:koa:school:ecole-deux-ruisseaux
+  correlation_prefix: corr.ecole-deux-ruisseaux
+  organization_slug: ecole-deux-ruisseaux

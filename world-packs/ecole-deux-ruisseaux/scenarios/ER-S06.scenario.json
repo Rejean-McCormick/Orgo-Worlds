@@ -1,0 +1,188 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ecole-deux-ruisseaux-intendance-v1",
+    "title": "Remettre la bibliothèque en service",
+    "description": "Préparation et suivi de la rentrée dans une école fictive.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ecole-deux-ruisseaux.intendance"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.intendance",
+      "code": "ecole_intendance",
+      "content": {
+        "rules": [
+          {
+            "id": "ecole_intendance_v1",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ecole_intendance"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-intendance",
+                  "visibility": "INTERNAL",
+                  "label": "6.11",
+                  "title": "Remettre la bibliothèque en service",
+                  "description": "Dossier de gestion de l’équipe intendance. Simulation scolaire.",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-intendance",
+                    "project_key": "equipe-intendance",
+                    "department": "intendance",
+                    "case_ref": "case.intendance"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-intendance",
+                  "visibility": "INTERNAL",
+                  "label": "6.11",
+                  "title": "Vérifier le mobilier de la bibliothèque",
+                  "description": "Compter les tables et les chaises disponibles pour douze élèves et consigner les défauts.",
+                  "type": "school_management",
+                  "category": "request",
+                  "priority": "HIGH",
+                  "case_id": "$case",
+                  "assignee_role": "intendance",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-intendance",
+                    "project_key": "equipe-intendance",
+                    "department": "intendance",
+                    "case_ref": "case.intendance",
+                    "task_ref": "task.intendance.inventaire"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-intendance",
+                  "visibility": "INTERNAL",
+                  "label": "6.11",
+                  "title": "Traiter le signalement des étagères",
+                  "description": "Isoler le mobilier signalé et demander une vérification par la personne responsable.",
+                  "type": "school_management",
+                  "category": "update",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "intendance",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-intendance",
+                    "project_key": "equipe-intendance",
+                    "department": "intendance",
+                    "case_ref": "case.intendance",
+                    "task_ref": "task.intendance.reparation"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-intendance",
+                  "visibility": "INTERNAL",
+                  "label": "6.11",
+                  "title": "Confirmer la disponibilité du local",
+                  "description": "Faire confirmer la remise en service avant de proposer des créneaux de visite.",
+                  "type": "school_management",
+                  "category": "report",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "intendance",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-intendance",
+                    "project_key": "equipe-intendance",
+                    "department": "intendance",
+                    "case_ref": "case.intendance",
+                    "task_ref": "task.intendance.ouverture"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "simulate_workflow",
+      "workflow_ref": "workflow.intendance",
+      "context": {
+        "source": "API",
+        "type": "ecole_intendance",
+        "category": "request",
+        "label": "6.11",
+        "title": "Remettre la bibliothèque en service"
+      }
+    },
+    {
+      "op": "execute_workflow",
+      "ref": "instance.intendance",
+      "workflow_ref": "workflow.intendance",
+      "context": {
+        "source": "API",
+        "type": "ecole_intendance",
+        "category": "request",
+        "label": "6.11",
+        "title": "Remettre la bibliothèque en service"
+      }
+    },
+    {
+      "op": "find_case",
+      "ref": "case.intendance",
+      "search": "Remettre la bibliothèque en service",
+      "title": "Remettre la bibliothèque en service",
+      "metadata": {
+        "case_ref": "case.intendance"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.intendance.inventaire",
+      "case_ref": "case.intendance",
+      "search": "Vérifier le mobilier de la bibliothèque",
+      "title": "Vérifier le mobilier de la bibliothèque",
+      "metadata": {
+        "task_ref": "task.intendance.inventaire"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.intendance.reparation",
+      "case_ref": "case.intendance",
+      "search": "Traiter le signalement des étagères",
+      "title": "Traiter le signalement des étagères",
+      "metadata": {
+        "task_ref": "task.intendance.reparation"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.intendance.ouverture",
+      "case_ref": "case.intendance",
+      "search": "Confirmer la disponibilité du local",
+      "title": "Confirmer la disponibilité du local",
+      "metadata": {
+        "task_ref": "task.intendance.ouverture"
+      }
+    }
+  ]
+}

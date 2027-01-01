@@ -1,0 +1,188 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ecole-deux-ruisseaux-soutien-v1",
+    "title": "Organiser les ateliers de lecture",
+    "description": "Préparation et suivi de la rentrée dans une école fictive.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ecole-deux-ruisseaux.soutien"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.soutien",
+      "code": "ecole_soutien",
+      "content": {
+        "rules": [
+          {
+            "id": "ecole_soutien_v1",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ecole_soutien"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-soutien",
+                  "visibility": "INTERNAL",
+                  "label": "4.11",
+                  "title": "Organiser les ateliers de lecture",
+                  "description": "Dossier de gestion de l’équipe soutien. Simulation scolaire.",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-soutien",
+                    "project_key": "equipe-soutien",
+                    "department": "soutien",
+                    "case_ref": "case.soutien"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-soutien",
+                  "visibility": "INTERNAL",
+                  "label": "4.11",
+                  "title": "Réserver les créneaux de lecture",
+                  "description": "Comparer les horaires de classe et identifier deux plages de soutien volontaire.",
+                  "type": "school_management",
+                  "category": "request",
+                  "priority": "HIGH",
+                  "case_id": "$case",
+                  "assignee_role": "soutien",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-soutien",
+                    "project_key": "equipe-soutien",
+                    "department": "soutien",
+                    "case_ref": "case.soutien",
+                    "task_ref": "task.soutien.creneaux"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-soutien",
+                  "visibility": "INTERNAL",
+                  "label": "4.11",
+                  "title": "Préparer les supports de lecture",
+                  "description": "Vérifier la lisibilité des textes et préparer des exemplaires à gros caractères.",
+                  "type": "school_management",
+                  "category": "update",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "soutien",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-soutien",
+                    "project_key": "equipe-soutien",
+                    "department": "soutien",
+                    "case_ref": "case.soutien",
+                    "task_ref": "task.soutien.supports"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-soutien",
+                  "visibility": "INTERNAL",
+                  "label": "4.11",
+                  "title": "Recueillir les besoins des équipes",
+                  "description": "Synthétiser les demandes par groupe pour le prochain point pédagogique.",
+                  "type": "school_management",
+                  "category": "report",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "soutien",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-soutien",
+                    "project_key": "equipe-soutien",
+                    "department": "soutien",
+                    "case_ref": "case.soutien",
+                    "task_ref": "task.soutien.retour"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "simulate_workflow",
+      "workflow_ref": "workflow.soutien",
+      "context": {
+        "source": "API",
+        "type": "ecole_soutien",
+        "category": "request",
+        "label": "4.11",
+        "title": "Organiser les ateliers de lecture"
+      }
+    },
+    {
+      "op": "execute_workflow",
+      "ref": "instance.soutien",
+      "workflow_ref": "workflow.soutien",
+      "context": {
+        "source": "API",
+        "type": "ecole_soutien",
+        "category": "request",
+        "label": "4.11",
+        "title": "Organiser les ateliers de lecture"
+      }
+    },
+    {
+      "op": "find_case",
+      "ref": "case.soutien",
+      "search": "Organiser les ateliers de lecture",
+      "title": "Organiser les ateliers de lecture",
+      "metadata": {
+        "case_ref": "case.soutien"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.soutien.creneaux",
+      "case_ref": "case.soutien",
+      "search": "Réserver les créneaux de lecture",
+      "title": "Réserver les créneaux de lecture",
+      "metadata": {
+        "task_ref": "task.soutien.creneaux"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.soutien.supports",
+      "case_ref": "case.soutien",
+      "search": "Préparer les supports de lecture",
+      "title": "Préparer les supports de lecture",
+      "metadata": {
+        "task_ref": "task.soutien.supports"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.soutien.retour",
+      "case_ref": "case.soutien",
+      "search": "Recueillir les besoins des équipes",
+      "title": "Recueillir les besoins des équipes",
+      "metadata": {
+        "task_ref": "task.soutien.retour"
+      }
+    }
+  ]
+}

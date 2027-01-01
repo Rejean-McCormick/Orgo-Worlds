@@ -1,0 +1,69 @@
+{
+  "format": "orgo.world.pack.v1",
+  "world": {
+    "key": "ecole-deux-ruisseaux",
+    "title": "École des Deux-Ruisseaux",
+    "description": "Gestion scolaire fictive de sept équipes. Chaque cas est rattaché à son équipe et à un projet de la simulation.",
+    "synthetic": true,
+    "release": "1.0.0"
+  },
+  "target": {
+    "product": "Orgo",
+    "injector_schema": "orgo.scenario.v1",
+    "default_api_url": "http://127.0.0.1:4000/api/v3",
+    "organization_key": "ecole-deux-ruisseaux",
+    "write_boundary": "Orgo/tools/scenario-injector only"
+  },
+  "identifiers": {
+    "demo_id": "ecole-deux-ruisseaux-gestion",
+    "source_ref": "urn:koa:school:ecole-deux-ruisseaux",
+    "correlation_prefix": "corr.ecole-deux-ruisseaux",
+    "organization_slug": "ecole-deux-ruisseaux"
+  },
+  "checkpoint_order": [
+    "ER-S01",
+    "ER-S02",
+    "ER-S03",
+    "ER-S04",
+    "ER-S05",
+    "ER-S06",
+    "ER-S07"
+  ],
+  "checkpoints": {
+    "ER-S01": {
+      "scenario": "scenarios/ER-S01.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_and_task_only"
+    },
+    "ER-S02": {
+      "scenario": "scenarios/ER-S02.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_and_task_only"
+    },
+    "ER-S03": {
+      "scenario": "scenarios/ER-S03.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_and_task_only"
+    },
+    "ER-S04": {
+      "scenario": "scenarios/ER-S04.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_and_task_only"
+    },
+    "ER-S05": {
+      "scenario": "scenarios/ER-S05.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_and_task_only"
+    },
+    "ER-S06": {
+      "scenario": "scenarios/ER-S06.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_and_task_only"
+    },
+    "ER-S07": {
+      "scenario": "scenarios/ER-S07.scenario.json",
+      "mutates_orgo": true,
+      "scope": "synthetic_case_and_task_only"
+    }
+  }
+}

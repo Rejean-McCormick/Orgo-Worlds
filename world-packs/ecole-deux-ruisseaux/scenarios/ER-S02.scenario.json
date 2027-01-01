@@ -1,0 +1,188 @@
+{
+  "schema_version": "orgo.scenario.v1",
+  "scenario": {
+    "id": "ecole-deux-ruisseaux-secretariat-v1",
+    "title": "Vérifier les inscriptions de rentrée",
+    "description": "Préparation et suivi de la rentrée dans une école fictive.",
+    "synthetic": true,
+    "epistemic_status": "synthetic_demo_fixture",
+    "correlation_id": "corr.ecole-deux-ruisseaux.secretariat"
+  },
+  "operations": [
+    {
+      "op": "publish_workflow",
+      "ref": "workflow.secretariat",
+      "code": "ecole_secretariat",
+      "content": {
+        "rules": [
+          {
+            "id": "ecole_secretariat_v1",
+            "enabled": true,
+            "match": {
+              "source": "API",
+              "type": "ecole_secretariat"
+            },
+            "actions": [
+              {
+                "type": "CREATE_CASE",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-secretariat",
+                  "visibility": "INTERNAL",
+                  "label": "2.11",
+                  "title": "Vérifier les inscriptions de rentrée",
+                  "description": "Dossier de gestion de l’équipe secretariat. Simulation scolaire.",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-secretariat",
+                    "project_key": "equipe-secretariat",
+                    "department": "secretariat",
+                    "case_ref": "case.secretariat"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-secretariat",
+                  "visibility": "INTERNAL",
+                  "label": "2.11",
+                  "title": "Concilier les effectifs par groupe",
+                  "description": "Comparer les listes synthétiques aux sept groupes de douze élèves. Signaler les écarts sans données nominatives.",
+                  "type": "school_management",
+                  "category": "request",
+                  "priority": "HIGH",
+                  "case_id": "$case",
+                  "assignee_role": "secretariat",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-secretariat",
+                    "project_key": "equipe-secretariat",
+                    "department": "secretariat",
+                    "case_ref": "case.secretariat",
+                    "task_ref": "task.secretariat.effectifs"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-secretariat",
+                  "visibility": "INTERNAL",
+                  "label": "2.11",
+                  "title": "Mettre à jour le calendrier des accueils",
+                  "description": "Vérifier les créneaux d’accueil des familles avec la direction et le service de garde.",
+                  "type": "school_management",
+                  "category": "update",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "secretariat",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-secretariat",
+                    "project_key": "equipe-secretariat",
+                    "department": "secretariat",
+                    "case_ref": "case.secretariat",
+                    "task_ref": "task.secretariat.horaire"
+                  }
+                }
+              },
+              {
+                "type": "CREATE_TASK",
+                "input": {
+                  "access_scope_type": "unit",
+                  "access_scope_reference": "ecole-deux-ruisseaux-secretariat",
+                  "visibility": "INTERNAL",
+                  "label": "2.11",
+                  "title": "Préparer l’avis de rentrée",
+                  "description": "Relire les dates et les modalités d’accueil avant validation par la direction.",
+                  "type": "school_management",
+                  "category": "report",
+                  "priority": "MEDIUM",
+                  "case_id": "$case",
+                  "assignee_role": "secretariat",
+                  "metadata": {
+                    "synthetic": true,
+                    "universe_key": "ecole-deux-ruisseaux",
+                    "world_key": "ecole-deux-ruisseaux-secretariat",
+                    "project_key": "equipe-secretariat",
+                    "department": "secretariat",
+                    "case_ref": "case.secretariat",
+                    "task_ref": "task.secretariat.avis"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "op": "simulate_workflow",
+      "workflow_ref": "workflow.secretariat",
+      "context": {
+        "source": "API",
+        "type": "ecole_secretariat",
+        "category": "request",
+        "label": "2.11",
+        "title": "Vérifier les inscriptions de rentrée"
+      }
+    },
+    {
+      "op": "execute_workflow",
+      "ref": "instance.secretariat",
+      "workflow_ref": "workflow.secretariat",
+      "context": {
+        "source": "API",
+        "type": "ecole_secretariat",
+        "category": "request",
+        "label": "2.11",
+        "title": "Vérifier les inscriptions de rentrée"
+      }
+    },
+    {
+      "op": "find_case",
+      "ref": "case.secretariat",
+      "search": "Vérifier les inscriptions de rentrée",
+      "title": "Vérifier les inscriptions de rentrée",
+      "metadata": {
+        "case_ref": "case.secretariat"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.secretariat.effectifs",
+      "case_ref": "case.secretariat",
+      "search": "Concilier les effectifs par groupe",
+      "title": "Concilier les effectifs par groupe",
+      "metadata": {
+        "task_ref": "task.secretariat.effectifs"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.secretariat.horaire",
+      "case_ref": "case.secretariat",
+      "search": "Mettre à jour le calendrier des accueils",
+      "title": "Mettre à jour le calendrier des accueils",
+      "metadata": {
+        "task_ref": "task.secretariat.horaire"
+      }
+    },
+    {
+      "op": "find_task",
+      "ref": "task.secretariat.avis",
+      "case_ref": "case.secretariat",
+      "search": "Préparer l’avis de rentrée",
+      "title": "Préparer l’avis de rentrée",
+      "metadata": {
+        "task_ref": "task.secretariat.avis"
+      }
+    }
+  ]
+}
